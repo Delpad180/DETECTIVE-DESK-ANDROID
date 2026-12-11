@@ -1,4 +1,4 @@
-name: Compilar APK Android nativa
+name: Compilar APK Android nativas
 
 on:
   workflow_dispatch:
@@ -29,12 +29,19 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
-      - name: Compilar APK nativa
-        run: gradle --no-daemon :app:assembleDebug
-      - name: Publicar APK
+      - name: Compilar ambas aplicaciones
+        run: gradle --no-daemon :app:assembleDebug :greyhack:assembleDebug
+      - name: Publicar APK Detective Desk
         uses: actions/upload-artifact@v4
         with:
           name: Detective-Desk-Android-Nativo
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publicar APK Grey Hack Mobile
+        uses: actions/upload-artifact@v4
+        with:
+          name: Grey-Hack-Mobile
+          path: greyhack/build/outputs/apk/debug/greyhack-debug.apk
           if-no-files-found: error
           retention-days: 14
